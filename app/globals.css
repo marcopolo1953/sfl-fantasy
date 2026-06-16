@@ -1,0 +1,547 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   SFL design tokens — extracted from sfleague.nl :root. Single source of truth.
+   ========================================================================== */
+:root {
+  --c-primary: #041d3a; /* dark navy base */
+  --c-secondary: #f87d11; /* orange accent */
+  --c-text: #ffffff;
+  --c-surface: #ffffff0f; /* 6% white card */
+  --c-border: #ffffff24; /* 14% white border */
+  --radius: 14px;
+  --shadow: 0 10px 30px #00000040;
+  --s-1: 6px;
+  --s-2: 10px;
+  --s-3: 14px;
+  --s-4: 18px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --container-max: 1100px;
+
+  /* Derived tones (kept on-brand) */
+  --c-deep: #02132a;
+  --c-surface-2: #ffffff14;
+  --c-ink-dim: #ffffffb0;
+  --c-ink-faint: #ffffff66;
+  --c-orange-soft: #f87d1126;
+  --c-orange-ink: #ffd9b0;
+  --c-amber: #ffc23c;
+  --c-red: #ff5d5d;
+  --c-pitch-a: #0a5d3a;
+  --c-pitch-b: #094e31;
+}
+
+/* Map brand tokens into Tailwind's theme so utilities exist (bg-navy, etc.). */
+@theme inline {
+  --color-navy: var(--c-primary);
+  --color-deep: var(--c-deep);
+  --color-orange: var(--c-secondary);
+  --color-orange-soft: var(--c-orange-soft);
+  --color-ink: var(--c-text);
+  --color-ink-dim: var(--c-ink-dim);
+  --color-ink-faint: var(--c-ink-faint);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-edge: var(--c-border);
+  --color-amber: var(--c-amber);
+  --color-red: var(--c-red);
+  --radius-card: var(--radius);
+  --font-sans: var(--font-spartan), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anton), var(--font-spartan), sans-serif;
+}
+
+/* ============================================================================
+   Base
+   ========================================================================== */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #0a2f5c 0%, transparent 60%),
+    linear-gradient(180deg, var(--c-primary) 0%, var(--c-deep) 100%);
+  background-attachment: fixed;
+  color: var(--c-text);
+  font-family: var(--font-spartan), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ----- Motion (subtle; reduced-motion neutralizes all of it above) ----- */
+@keyframes tokenIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px) scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pitchIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-fade {
+  animation: fadeIn 0.22s ease both;
+}
+
+/* ============================================================================
+   Components
+   ========================================================================== */
+.container-app {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--s-4);
+}
+
+/* Anton display — used uppercase, like the SFL "PLAYER STATS" headers. */
+.display {
+  font-family: var(--font-anton), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.012em;
+  line-height: 0.95;
+  font-weight: 400;
+}
+
+.eyebrow {
+  font-family: var(--font-anton), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  color: var(--c-secondary);
+}
+
+.card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.card-2 {
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+}
+
+/* Buttons — big tap targets for phones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border-radius: 11px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  transition: transform 0.06s ease, background 0.15s ease, border-color 0.15s ease;
+  cursor: pointer;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--c-secondary);
+  color: #1b1205;
+  font-weight: 700;
+}
+.btn-primary:hover:not(:disabled) {
+  background: #ff9534;
+}
+.btn-ghost {
+  background: var(--c-surface);
+  color: var(--c-text);
+  border-color: var(--c-border);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--c-surface-2);
+}
+.btn-sm {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 0.85rem;
+  border-radius: 9px;
+}
+
+/* Inputs */
+.input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--s-3);
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--c-border);
+  border-radius: 11px;
+  color: var(--c-text);
+  font-size: 0.95rem;
+  outline: none;
+}
+.input::placeholder {
+  color: var(--c-ink-faint);
+}
+.input:focus {
+  border-color: var(--c-secondary);
+  box-shadow: 0 0 0 3px var(--c-orange-soft);
+}
+select.input {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--c-ink-dim) 50%),
+    linear-gradient(135deg, var(--c-ink-dim) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 19px, calc(100% - 13px) 19px;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+/* Pills */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+  color: var(--c-ink-dim);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.pill:hover {
+  background: var(--c-surface-2);
+}
+.pill-active {
+  background: var(--c-secondary);
+  color: #1b1205;
+  border-color: transparent;
+}
+/* The logged-in user's own club — accented even when not selected. */
+.pill-mine {
+  border-color: var(--c-secondary);
+  color: var(--c-secondary);
+  background: var(--c-orange-soft);
+}
+
+/* Stat pills (G/A/Y/R) — SFL orange motif */
+.stat {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 38px;
+  padding: 4px 8px;
+  border-radius: 9px;
+  background: var(--c-orange-soft);
+  border: 1px solid #f87d1140;
+  line-height: 1.1;
+}
+.stat-val {
+  font-family: var(--font-anton), sans-serif;
+  font-size: 1rem;
+  color: var(--c-secondary);
+}
+.stat-key {
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--c-ink-faint);
+  text-transform: uppercase;
+}
+.stat-amber {
+  background: #ffc23c1f;
+  border-color: #ffc23c40;
+}
+.stat-amber .stat-val {
+  color: var(--c-amber);
+}
+.stat-red {
+  background: #ff5d5d1f;
+  border-color: #ff5d5d40;
+}
+.stat-red .stat-val {
+  color: var(--c-red);
+}
+.stat-muted {
+  background: var(--c-surface);
+  border-color: var(--c-border);
+}
+.stat-muted .stat-val {
+  color: var(--c-ink-faint);
+}
+
+/* ============================================================================
+   Football pitch (signature element)
+   ========================================================================== */
+.pitch {
+  position: relative;
+  border-radius: var(--radius);
+  padding: 18px 10px 14px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #00000010 0 38px,
+      #ffffff08 38px 76px
+    ),
+    linear-gradient(160deg, var(--c-pitch-a), var(--c-pitch-b));
+  border: 1px solid var(--c-border);
+  box-shadow: inset 0 0 60px #00000040, var(--shadow);
+  overflow: hidden;
+  animation: pitchIn 0.3s ease both;
+}
+/* line markings */
+.pitch::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 2px solid #ffffff2e;
+  border-radius: 8px;
+  pointer-events: none;
+}
+.pitch::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 92px;
+  height: 92px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #ffffff24;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.pitch-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-block: 10px;
+}
+.token {
+  width: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  animation: tokenIn 0.26s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+.token-disc {
+  transition: box-shadow 0.15s ease, transform 0.12s ease;
+}
+.token:active .token-disc {
+  transform: scale(0.93);
+}
+
+/* Tap-a-player popover */
+.popover {
+  background: #06223f;
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px #00000070;
+  padding: 6px;
+  animation: popIn 0.13s ease-out both;
+}
+.popover-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--c-text);
+  text-align: left;
+  transition: background 0.12s ease;
+}
+.popover-item:hover {
+  background: var(--c-surface-2);
+}
+.popover-item:disabled {
+  opacity: 0.4;
+}
+.popover-caret {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #06223f;
+  border-left: 1px solid var(--c-border);
+  border-top: 1px solid var(--c-border);
+  transform: rotate(45deg);
+}
+.armband-inline {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-family: var(--font-anton), sans-serif;
+  font-size: 0.62rem;
+  color: #1b1205;
+  background: var(--c-secondary);
+  flex-shrink: 0;
+}
+.armband-inline-v {
+  background: #fff;
+  color: var(--c-primary);
+}
+.token-disc {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, #0b3b6b, #04203f);
+  border: 2px solid var(--c-secondary);
+  box-shadow: 0 4px 12px #00000050;
+  font-family: var(--font-anton), sans-serif;
+  font-size: 0.95rem;
+  color: #fff;
+}
+.token-name {
+  font-family: var(--font-anton), sans-serif;
+  text-transform: uppercase;
+  font-size: 0.62rem;
+  letter-spacing: 0.02em;
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: #00000059;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+.token-price {
+  font-size: 0.6rem;
+  color: var(--c-orange-ink);
+}
+.armband {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-anton), sans-serif;
+  font-size: 0.6rem;
+  color: #1b1205;
+  background: var(--c-secondary);
+  border: 2px solid var(--c-deep);
+}
+.armband-v {
+  background: #fff;
+  color: var(--c-primary);
+}
+
+/* Podium */
+.podium {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  align-items: end;
+  gap: var(--s-2);
+}
+.podium-step {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  padding: var(--s-3) var(--s-2);
+  text-align: center;
+}
+.podium-1 {
+  border-color: #f87d1166;
+  background: linear-gradient(180deg, #f87d1124, var(--c-surface));
+}
+
+/* Bottom mobile nav */
+.bottom-nav {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #03152dee;
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--c-border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 9px 0 8px;
+  font-size: 0.66rem;
+  color: var(--c-ink-faint);
+  min-height: 56px;
+}
+.bottom-nav a[data-active="true"] {
+  color: var(--c-secondary);
+}
+
+/* utility */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  scrollbar-width: none;
+}

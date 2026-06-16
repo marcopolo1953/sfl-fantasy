@@ -1,0 +1,28 @@
+{
+  "name": "sfl-fantasy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fantasy-football web app for the Student Football League (Amsterdam)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "iron-session": "^8.0.4",
+    "next": "^16.2.9",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.1.8",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "20.17.50",
+    "@types/react": "19.1.6",
+    "@types/react-dom": "19.1.5",
+    "tailwindcss": "4.1.8",
+    "typescript": "5.8.3"
+  }
+}
